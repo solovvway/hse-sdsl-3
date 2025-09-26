@@ -1,0 +1,48 @@
+GET /show?table=positions&positionid=1 HTTP/1.1
+Host: 127.0.0.1:8088
+
+
+POST /update HTTP/1.1
+Host: 127.0.0.1:8088
+Content-Type: application/json
+Content-Length: 96
+
+{
+  "table": "positions",
+  "where": {"positionid": "1"},
+  "assign": {"position": "test"}
+}
+
+POST /insert HTTP/1.1
+Host: 127.0.0.1:8088
+{
+  "table": "positions",
+  "values": {
+    "positionid": 3,
+    "position": "Manager"
+  }
+}
+
+// 6.3.2: Insert one row into multiple related tables (employees and salary)
+{
+  "table": "employees",
+  "values": {
+    "EmployeeID": 1,
+    "OfficeID": 1,
+    "PositionID": 1,
+    "FirstName": "John",
+    "LastName": "Doe",
+    "HireDate": "2025-09-27"
+  },
+  "linked": [
+    {
+      "table": "salary",
+      "values": {
+        "Salary": 50000
+      },
+      "foreign_key": "EmployeeID",
+      "ref_table": "employees",
+      "ref_field": "EmployeeID"
+    }
+  ]
+}
